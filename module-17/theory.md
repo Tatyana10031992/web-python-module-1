@@ -484,6 +484,248 @@ ALTER TABLE projects
 ALTER COLUMN is_active SET DEFAULT TRUE;
 ```
 
+## 9. Типы данных
+
+### 'INT / INTEGER'
+Хранит целые числа без дробной части
+```sql
+CREATE TABLE employees(
+       id INT,
+       name TEXT,
+       age INT
+)
+```
+
+### 'SMALLINT'
+Хранит небольшие целые числа
+```sql
+CREATE TABLE products(
+       id INT,
+       name TEXT,
+       rating SMALLINT
+)
+```
+
+### 'BIGINT'
+Хранит очень большие числа
+```sql
+CREATE TABLE videos(
+       id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       title TEXT NOT NULL,
+       views BIGINT DEFAULT 0
+)
+```
+
+
+### 'SERIAL'
+Создает автоматически увеличивающийся числовой id
+```sql
+CREATE TABLE departments(
+       id SERIAL PRIMARY KEY,
+       name TEXT NOT NULL
+  
+)
+```
+
+### 'GENERATED'
+Генерирует значение средствами базы данных
+```sql
+CREATE TABLE departments(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       name TEXT NOT NULL
+  )
+```
+
+### 'ALWAYS'
+Всегда генерирует значение автоматически
+```sql
+CREATE TABLE departments(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       name TEXT NOT NULL
+  )
+```
+
+### 'TEXT'
+Хранит текст без ограничения длины 
+```sql
+CREATE TABLE employees(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       name TEXT NOT NULL,
+       bio TEXT
+  )
+```
+
+### 'VARCHAR'
+Хранит текст с ограниченной длинной
+```sql
+CREATE TABLE users(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       email VARCHAR(255),
+       username VARCHAR(50)
+  )
+```
+
+### 'CHAR'
+Хранит строку фиксированной длины
+```sql
+CREATE TABLE countries(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       code CHAR(2),
+       name TEXT NOT NULL
+  )
+```
+
+### 'NUMERIC'
+Хранит точные числовые значения
+```sql
+CREATE TABLE employees(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       name TEXT NOT NULL,
+       salary NUMERIC(10, 2)
+  )
+```
+
+### 'DECIMAL'
+Хранит  точные дробные числа
+```sql
+CREATE TABLE products(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       name TEXT NOT NULL,
+       price DECIMAL(10, 2)
+  )
+```
+
+### 'BOOLEAN'
+Хранит логическое значение true или false
+```sql
+CREATE TABLE users(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       name TEXT NOT NULL,
+       is_active BOOLEAN DEFAULT TRUE
+  )
+```
+
+
+### 'DATE'
+Хранит дату без времени '2026-05-20'
+```sql
+CREATE TABLE employees(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       name TEXT NOT NULL,
+       assigned_at DATE
+  )
+```
+
+### 'TIME'
+Хранит время без даты '18:35:00'
+```sql
+CREATE TABLE lessons(
+      id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+      title TEXT NOT NULL,
+      start_time TIME,
+      end_time TIME
+  )
+```
+
+### 'TIMESTAMP'
+Хранит дату со временем '2026-05-20 18:35:00'
+```sql
+CREATE TABLE lessons(
+      id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+      title TEXT NOT NULL,
+      start_time TIME,
+      end_time TIME
+  )
+```
+
+### 'ENUM'
+Ограничивает значение заданным набором
+```sql
+CREATE TYPE order_status AS ENUM ('new', 'paid', 'shipped', 'cancelled')
+CREATE TABLE orders(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       status_order order_status DEFAULT 'new'
+  )
+```
+
+### 'NULL'
+Обозначает отсутствие значение
+```sql
+CREATE TABLE users(
+       id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+       first_name TEXT NOT NULL,
+       middle_name TEXT
+  )
+```
+
+## 10. Условные выражения
+
+### 'CASE'
+Условная логика внутри SQL
+```sql
+SELECT name,
+    salary,
+    CASE
+        WHEN salary >= 15000 THEN 'high'
+        WHEN salary >= 80000 THEN 'medium'
+        ELSE 'low'
+    END AS salary_level
+FROM employees;
+```
+
+### 'WHEN'
+Создает условие внутри 'CASE'
+```sql
+     CASE
+         WHEN salary >= 15000 THEN 'high'
+         WHEN salary >= 80000 THEN 'medium'
+         ELSE 'low'
+     END AS salary_level
+```
+
+
+### 'THEN'
+Указывет какой результат необходимо вернуть если WHEN будет истинным
+```sql
+     CASE
+         WHEN salary >= 15000 THEN 'high'
+         WHEN salary >= 80000 THEN 'medium'
+         ELSE 'low'
+     END AS salary_level
+```
+
+### 'ELSE'
+Задает результат, если ни одно условие 'WHEN' не подошло
+```sql
+     CASE
+         WHEN salary >= 15000 THEN 'high'
+         WHEN salary >= 80000 THEN 'medium'
+         ELSE 'low'
+     END AS salary_level
+```
+
+### 'COALESCE'
+Возвращает первое значение, которое не является 'NULL'
+```sql
+    SELECT
+        name,
+        COALESCE(salary, 0) as salary
+    FROM employees;
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
